@@ -38,10 +38,10 @@ if (gallery) {
     caption.textContent = photos[index].alt;
     count.textContent = (index + 1).toLocaleString('cs-CZ') + ' z ' + photos.length.toLocaleString('cs-CZ');
   }
-  gallery.querySelectorAll('[data-photos]').forEach(button => button.addEventListener('click', () => {
-    photos = JSON.parse(button.dataset.photos);
+  gallery.querySelectorAll('[data-photo-index]').forEach(button => button.addEventListener('click', () => {
+    photos = JSON.parse(button.closest('[data-photos]').dataset.photos);
     trigger = button;
-    index = 0;
+    index = Number(button.dataset.photoIndex);
     show(0);
     dialog.showModal();
   }));
@@ -91,3 +91,17 @@ form?.addEventListener('submit', async event => {
     status.focus();
   }
 });
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (!reducedMotion.matches) entry.target.classList.add('rise-in');
+    });
+  }, {threshold:0.14});
+  document.querySelectorAll('.section > h2, .cards article, .steps li, .project-copy, .feature > div, .faq > div').forEach(element => {
+    if (element.getBoundingClientRect().top > innerHeight + 20) observer.observe(element);
+  });
+}

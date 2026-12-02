@@ -18,3 +18,19 @@ export const steps = [
   ['Návrh a výroba','Detaily společně doladíme, podle potřeby ve 3D. Po odsouhlasení návrhu se pustíme do výroby.'],
   ['Montáž a předání','Nábytek smontujeme na místě a hotovou zakázku s vámi projdeme.']
 ];
+
+export const cover = 'Moderní kuchyně s námořnickým ostrůvkem asi FINAL';
+export const photoLabels = [
+  'Kuchyň s modrým ostrůvkem', 'Kompaktní pracovní deska s dřezem osazeným zespodu',
+  'Detail výplně v rohu kuchyňské linky', 'Pracovní deska u vestavěné trouby',
+  'Provedení rohu kuchyňské linky', 'Podsvícení kuchyňské linky',
+  'Skříňka v dubovém dekoru pod světlým umyvadlem', 'Béžová koupelna se skříňkou v dubovém dekoru',
+  'Vyvýšená lůžka v dětském pokoji', 'Knižní koutek v dětském pokoji'
+];
+export const questions = [
+  ['Co uvést v poptávce?', 'Napište, co chcete vyrobit, kde bude montáž a kdy nábytek potřebujete. Pokud máte přibližné rozměry, fotografie, půdorys nebo inspiraci, pošlete je do zlínské kanceláře e-mailem.'],
+  ['Co ovlivňuje cenu?', 'Především rozměry, materiál, kování a náročnost výroby i montáže. U kuchyně záleží také na typu pracovní desky a vnitřním vybavení skříněk. Kalkulaci připravíme po upřesnění rozsahu.'],
+  ['Uvidím nábytek před výrobou?', 'Podle potřeby připravíme 3D vizualizaci. Společně na ní projdeme rozložení nábytku, materiály a detaily, které chcete před výrobou doladit.'],
+  ['Kdy se plánuje termín montáže?', 'Požadovaný termín napište už do poptávky. Pokud na montáž navazují další stavební práce, společně probereme jejich pořadí a domluvíme termín podle rozsahu zakázky.'],
+  ['Co připravit před zaměřením?', 'U kuchyně pomohou podklady k vodě, odpadu, zásuvkám a spotřebičům. Před montáží si upřesníme, které stavební práce mají být hotové a kudy se nábytek dostane dovnitř.']
+];
