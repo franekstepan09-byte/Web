@@ -56,7 +56,7 @@ async function submit(req, res) {
   if (read('website')) return report(req,res,400,'Poptávku se nepodařilo přijmout.');
   if (name.length < 2 || name.length > 100) return report(req,res,422,'Zadejte jméno a příjmení.');
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return report(req,res,422,'Zadejte platnou e-mailovou adresu.');
-  if (phone.length > 30 || !/^\+?[\d\s().-]+$/.test(phone) || !/^\d{9,15}$/.test(phone.replace(/\D/g,''))) return report(req,res,422,'Zadejte platné telefonní číslo.');
+  if (phone && (phone.length > 30 || !/^\+?[\d\s().-]+$/.test(phone) || !/^\d{9,15}$/.test(phone.replace(/\D/g,'')))) return report(req,res,422,'Zadejte platné telefonní číslo.');
   if (!service) return report(req,res,422,'Vyberte typ zakázky.');
   if (message.length < 10 || message.length > 3000 || term.length > 80) return report(req,res,422,'Popis zakázky musí mít 10 až 3 000 znaků. Termín může mít nejvýše 80 znaků.');
   const {RESEND_API_KEY, INQUIRY_FROM, INQUIRY_TO} = process.env;
@@ -65,7 +65,7 @@ async function submit(req, res) {
     const response = await fetch('https://api.resend.com/emails',{
       method:'POST', signal:AbortSignal.timeout(9000),
       headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({from:INQUIRY_FROM,to:[INQUIRY_TO],reply_to:email,subject:'Nová poptávka · '+service,text:[name,email,phone,service,term || 'Termín neuveden',message].join('\n')})
+      body:JSON.stringify({from:INQUIRY_FROM,to:[INQUIRY_TO],reply_to:email,subject:'Nová poptávka · '+service,text:[name,email,phone || "Telefon neuveden",service,term || 'Termín neuveden',message].join('\n')})
     });
     if (response.ok && (await response.json()).id) return report(req,res,200,'Děkujeme. Poptávku jsme odeslali a ozveme se vám.');
   } catch {

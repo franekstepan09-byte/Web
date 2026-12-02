@@ -49,9 +49,10 @@ test('Formulář ověřuje pole, zaznamená spam a bez konfigurace nepotvrdí od
   const submit = patch => fetch(base+'/api/poptavka',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams({...data,...patch})});
   assert.equal((await submit({email:'špatný-email'})).status,422);
   assert.equal((await submit({website:'spam'})).status,400);
-  const inactive = await submit({});
+  assert.equal((await submit({phone:"neplatný telefon"})).status,422);
+  const inactive = await submit({phone:""});
   assert.equal(inactive.status,503);
   assert.match((await inactive.json()).message,/zatím není aktivní/);
-  for (let attempt = 0; attempt < 5; attempt++) assert.equal((await submit({})).status,503);
+  for (let attempt = 0; attempt < 4; attempt++) assert.equal((await submit({})).status,503);
   assert.equal((await submit({})).status,429);
 });
