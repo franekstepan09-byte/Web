@@ -66,11 +66,10 @@ if (gallery) {
   photo.addEventListener('touchcancel', () => { startX = null; });
 }
 
-const map = document.querySelector('.map');
-map?.addEventListener('toggle', () => {
+document.querySelectorAll('.map').forEach(map => map.addEventListener('toggle', () => {
   const template = map.querySelector('template');
   if (map.open && template) template.replaceWith(template.content.cloneNode(true));
-});
+}));
 
 const form = document.querySelector('form');
 form?.addEventListener('submit', async event => {
