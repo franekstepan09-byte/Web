@@ -242,6 +242,7 @@ function render(page, content, image) {
   <link rel="preload" href="./assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   ${page.file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify(business).replaceAll('<', '\\u003c')}</script>` : ''}
+  <link rel="icon" href="./assets/favicon.png" type="image/png" sizes="96x96">
   <link rel="stylesheet" href="./styl.css">
   <script src="./web.js" defer></script>
 </head>
