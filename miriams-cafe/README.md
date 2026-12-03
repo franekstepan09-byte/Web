@@ -17,7 +17,7 @@ Pak otevřete [http://127.0.0.1:8080/miriams-cafe/](http://127.0.0.1:8080/miriam
 ## Úpravy obsahu
 
 - V objektu `cafe` na začátku `build.mjs` upravte adresu, telefon, hodiny, Facebook a nabídku. Ze stejné adresy se odvozuje mapa i navigace. Po ověření přesného bodu upravte také proměnné `directions` a `mapFrame`.
-- Fotky patří do `assets/`. U položek `offer` upravte název souboru, alternativní text a skutečné rozměry. První snímek se použije v úvodu i v galerii. Při výměně fotek aktualizujte také popisky o jejich původu a tabulku níže.
+- Dodané fotky patří do `assets/galerie/`. V `build.mjs` upravte názvy souborů, popisky, alternativní texty a skutečné rozměry ve voláních `supplied` nebo v seznamu `archive`. Pořadí a výběr snímků galerie určuje `galleryPhotos`.
 - Po změnách spusťte `node miriams-cafe/build.mjs` a uložte do Gitu všechny upravené vygenerované stránky. Node.js je potřeba jen pro regeneraci HTML. Obsah a kontakty jsou v hotovém HTML dostupné i bez JavaScriptu.
 
 ## Podklady ověřované 3. prosince 2026
@@ -29,15 +29,14 @@ Pak otevřete [http://127.0.0.1:8080/miriams-cafe/](http://127.0.0.1:8080/miriam
 
 ## Fotografie
 
-Stránka galerie zobrazuje čtyři archivní snímky z městského turistického portálu přímo z jeho serveru. Pro tento náhled potřebují připojení k internetu. Názvy souborů, popisky a rozměry jsou v seznamu `archive` v `build.mjs`. Práva k použití archivních snímků na ostrém webu čekají na potvrzení.
+Galerie zobrazuje třináct fotografií ve čtyřech kategoriích. Devět dodaných fotografií se načítá místně. Čtyři archivní fotky z městského turistického portálu potřebují internet. Web sjednocuje ořez a jemně upravuje jas a barvy pomocí CSS.
 
-| Soubor | Zdroj | Stav |
+| Fotografie | Zdroj | Použití |
 | --- | --- | --- |
-| `assets/palacinky.jpg` | [Cristian Mihaila, Pexels](https://www.pexels.com/photo/crepes-with-strawberries-11653564/) | Ilustrační. Úvod a galerie. |
-| `assets/kava.jpg` | [Inna Rabotyagina, Pexels](https://www.pexels.com/photo/cup-of-coffee-with-latte-art-on-table-9180208/) | Ilustrační. Galerie. |
-| `assets/zakusek.jpg` | [Matt Connolly, Pexels](https://www.pexels.com/photo/delicious-sponge-cake-slice-with-coffee-in-cafe-37743305/) | Ilustrační. Galerie. |
+| Palačinka s ovocem, dvojice palačinek, vitrína s pralinkami a interiér | [Turistický portál města](https://www.cojevbrode.cz/kavarny/miriam-s-cafe) | Úvod, nabídka, galerie a návštěva. Dvě dodané kopie interiéru a vitríny nahrazují ostřejší verze z portálu. |
+| `assets/galerie/` | Fotografie dodané k prototypu | Dorty ve vitríně, palačinka s čokoládou, vrstvený řez, ovocný nápoj, čokoládové sladkosti, káva, čokoládový dort, pult a venkovní posezení. |
 
-Snímky jsou zmenšené a uložené místně podle [licence Pexels](https://www.pexels.com/license/). Podklady pro výběr skutečných snímků jsou v galeriích města a Gastro Zlín. K prezentaci po schválení se hodí [palačinka s ovocem](https://www.cojevbrode.cz/files/contentGallery/view/12046763-904916536240850-8497616433471788486-n.jpg), [cukrářská vitrína](https://www.cojevbrode.cz/files/contentGallery/view/15109633-1164617946937373-8158579195861424643-n.jpg) a [pohled do kavárny](https://www.cojevbrode.cz/files/contentGallery/view/10982162-822713817794456-7762001877677991619-o.jpg). U těchto referencí čekáme na potvrzení stáří snímků a práv k použití. Písma Fraunces a DM Sans jsou přiložena s licencemi SIL OFL.
+Před zveřejněním potvrďte původ dodaných fotek a práva k použití všech snímků. Fotky dokládají vzhled zachycených produktů, aktuální dostupnost ověřte u obsluhy. Písma Fraunces a DM Sans jsou přiložena s licencemi SIL OFL.
 
 ## Před zveřejněním potvrdit s provozovatelkou
 

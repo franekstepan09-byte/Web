@@ -9,9 +9,9 @@ const cafe = {
   hours: [['Po–Pá', '8:00–18:00'], ['So', 'Zavřeno'], ['Ne', '11:00–18:00']],
   facebook: 'https://www.facebook.com/p/Miriams-Cafe-61572758517928/',
   offer: [
-    { title: 'Palačinky', text: 'Zastavte se v centru Brodu na palačinku.', image: 'palacinky.jpg', alt: 'Přeložené palačinky s jahodami na modrém talíři', width: 1440, height: 917 },
-    { title: 'Káva', text: 'Na krátkou pauzu i k něčemu sladkému.', image: 'kava.jpg', alt: 'Káva s mléčnou pěnou ve sklenici na podšálku', width: 800, height: 1200 },
-    { title: 'Zákusky', text: 'Něco sladkého ke kávě.', image: 'zakusek.jpg', alt: 'Kousek piškotového zákusku na talíři vedle šálku', width: 800, height: 533 },
+    { title: 'Palačinky', text: 'Zastavte se v centru Brodu na palačinku.' },
+    { title: 'Káva', text: 'Na krátkou pauzu i k něčemu sladkému.' },
+    { title: 'Zákusky', text: 'Něco sladkého ke kávě.' },
   ],
 };
 
@@ -22,12 +22,12 @@ const mapFrame = `https://maps.google.com/maps?q=${query}&amp;output=embed`;
 const tel = `tel:${cafe.phone.replaceAll(' ', '')}`;
 const phone = `<a href="${tel}">${cafe.phone}</a>`;
 const hours = `<dl class="hours">${cafe.hours.map(([day, time]) => `<div><dt>${day}</dt><dd>${time}</dd></div>`).join('')}</dl>`;
-const photo = ({ image, alt, width, height }, hero = false) =>
-  `<img src="./assets/${image}" alt="${alt}" width="${width}" height="${height}" ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+const photo = ({ src, alt, width, height }, hero = false) =>
+  `<img src="${src}" alt="${alt}" width="${width}" height="${height}" ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 const pages = [
   { file: 'index.html', title: 'Úvod', description: 'Palačinky, káva a zákusky v centru Uherského Brodu.' },
   { file: 'nabidka.html', title: 'Nabídka', description: 'Palačinky, káva, zákusky a informace o dostupnosti zmrzliny.' },
-  { file: 'galerie.html', title: 'Galerie', description: 'Fotky palačinek, vitríny a prostoru Miriam’s Café v původních galeriích.' },
+  { file: 'galerie.html', title: 'Galerie', description: 'Fotky palačinek, dortů, kávy a posezení Miriam’s Café.' },
   { file: 'navsteva.html', title: 'Kde nás najdete', description: 'Adresa, telefon, otevírací doba, mapa a navigace do Miriam’s Café.' },
 ];
 
@@ -40,6 +40,24 @@ const archive = [
   { title: 'Posezení uvnitř', alt: 'Stolky, bílé židle a lavice s malinovými polštáři', file: '10982162-822713817794456-7762001877677991619-o.jpg', width: 1000, height: 559 },
 ];
 const archiveUrl = item => `https://www.cojevbrode.cz/files/contentGallery/view/${item.file}`;
+const [fruitCrepe, twoCrepes, pralines, interior] = archive.map((item, index) => ({
+  ...item, src: archiveUrl(item), category: ['palacinky', 'palacinky', 'sladke', 'posezeni'][index],
+}));
+const supplied = (file, title, alt, width, height, category) =>
+  ({ src: `./assets/galerie/${file}.jpg`, title, alt, width, height, category });
+const display = supplied('vitrina-dorty', 'Dorty ve vitríně', 'Cukrářská vitrína s ovocnými dorty a řezy', 554, 554, 'sladke');
+const chocolateCrepe = supplied('palacinka-cokolada', 'Palačinka s čokoládou', 'Palačinka s čokoládovou polevou, jahodou a šlehačkou', 201, 251, 'palacinky');
+const layerCake = supplied('vrstveny-rez', 'Vrstvený řez', 'Kousek vrstveného zákusku na bílém talíři', 183, 275, 'sladke');
+const fruitDrink = supplied('napoj-s-ovocem', 'Nápoj s ovocem', 'Skleněný džbánek s ovocem a květem', 201, 251, 'napoje');
+const sweets = supplied('cokoladove-sladkosti', 'Čokoládové sladkosti', 'Sladkosti v čokoládě s jahodami a kokosem', 201, 251, 'sladke');
+const coffee = supplied('salek-kavy', 'Šálek kávy', 'Káva v bílém šálku s podšálkem', 207, 244, 'napoje');
+const chocolateCake = supplied('cokoladovy-dort', 'Čokoládový dort', 'Kousek čokoládového dortu s čokoládovými hoblinami', 259, 194, 'sladke');
+const counter = supplied('pult-kavarny', 'U pultu', 'Pult kavárny s prosklenou vitrínou a palačinkou v krabičce', 399, 501, 'posezeni');
+const terrace = supplied('venkovni-posezeni', 'Posezení před kavárnou', 'Stolky pod slunečníky před vstupem do kavárny', 299, 168, 'posezeni');
+const galleryPhotos = [fruitCrepe, display, coffee, interior, chocolateCrepe, layerCake, fruitDrink, twoCrepes, chocolateCake, sweets, pralines, terrace, counter];
+const categories = [['vse', 'Vše'], ['palacinky', 'Palačinky'], ['sladke', 'Sladké'], ['napoje', 'Nápoje'], ['posezeni', 'Posezení']];
+const figure = (item, attributes = '') =>
+  `<figure${attributes ? ` ${attributes}` : ''}>${photo(item)}<figcaption>${item.title}</figcaption></figure>`;
 const wordmark = `<a class="wordmark" href="./index.html">${cafe.name}<span>${cafe.city}</span></a>`;
 const nav = current => pages.map(({ file, title }) =>
   `<a href="./${file}"${file === current ? ' aria-current="page"' : ''}>${title}</a>`).join('');
@@ -55,7 +73,7 @@ const home = `
       <p class="lead">${pages[0].description}</p>
       <div class="actions">${button('Prohlédnout nabídku', './nabidka.html')}${button('Naplánovat cestu', directions, 'outline')}</div>
     </div>
-    <figure class="hero-photo">${photo(cafe.offer[0], true)}<figcaption>Ilustrační fotografie</figcaption></figure>
+    <figure class="hero-photo">${photo(fruitCrepe, true)}<figcaption>Miriam’s Café · archivní fotografie</figcaption></figure>
   </section>
   <div class="wrap quick" aria-label="Kontakt a běžná otevírací doba">
     <div><p class="eyebrow">Adresa</p><a href="./navsteva.html">${cafe.street}<br>${cafe.postalCode} ${cafe.city}</a></div>
@@ -70,8 +88,8 @@ const home = `
   </section>
   <section class="gallery section" id="galerie">
     <div class="wrap split-feature">
-      <div><h2>Jak to u nás vypadá</h2><p class="lead">Prohlédněte si skutečné snímky palačinek, cukrářské vitríny a posezení z městské fotogalerie.</p>${button('Otevřít galerii', './galerie.html', 'outline')}</div>
-      <div id="kontakt"><h2>Stavte se v Brodě</h2><p class="lead">Otevírací doba, telefon a trasa na jedno místo.</p>${button('Naplánovat návštěvu', './navsteva.html')}</div>
+      <div><h2>Od palačinek po posezení</h2><p class="lead">Nahlédněte do vitríny a podívejte se, jak to u nás vypadá.</p>${button('Prohlédnout galerii', './galerie.html', 'outline')}</div>
+      <div class="home-preview">${[display, interior].map(item => figure(item)).join('')}</div>
     </div>
   </section>`;
 
@@ -89,7 +107,7 @@ const menu = `
           'Na samostatnou kávu nebo ke sladkému. Na konkrétní druhy kávy a další nápoje se zeptejte obsluhy.',
           `Výběr zákusků zjistíte po telefonu nebo při návštěvě. Ve starší galerii najdete také <a href="${archiveUrl(archive[2])}">fotku vitríny s pralinkami</a>.`,
         ];
-        return `<article class="menu-card" id="${ids[index]}"><figure>${photo(item, !index)}<figcaption>Ilustrační fotografie</figcaption></figure><div><h2>${item.title}</h2><p>${details[index]}</p></div></article>`;
+        return `<article class="menu-card" id="${ids[index]}">${figure([twoCrepes, coffee, display][index])}<div><h2>${item.title}</h2><p>${details[index]}</p></div></article>`;
       }).join('')}
       <article class="menu-card seasonal" id="zmrzlina"><div><h2>Zmrzlina</h2><p>Zmrzlinu uvádí <a href="${gastroGallery}">Gastro Zlín</a>. Na dnešní dostupnost a příchutě se zeptejte telefonicky.</p></div></article>
     </div>
@@ -102,14 +120,16 @@ const menu = `
 
 const gallery = `
   <div class="wrap">
-    ${heading('Galerie Miriam’s Café', 'Palačinky, sladkosti i posezení na skutečných snímcích z fotogalerie města Uherský Brod.')}
-    <p class="gallery-note">Archivní snímky z <a href="${cityGallery}">turistického portálu města</a>.</p>
+    ${heading('Galerie Miriam’s Café', 'Od palačinek a dortů přes šálek kávy až po posezení v centru Brodu.')}
+    <div class="gallery-filters" role="group" aria-label="Kategorie fotek" hidden>
+      ${categories.map(([id, label]) => `<button type="button" data-filter="${id}" aria-pressed="${id === 'vse'}">${label}</button>`).join('')}
+    </div>
     <div class="archive-grid">
-      ${archive.map(item => `<figure><img src="${archiveUrl(item)}" alt="${item.alt}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async"><figcaption>${item.title}</figcaption></figure>`).join('')}
+      ${galleryPhotos.map(item => figure(item, `data-category="${item.category}"`)).join('')}
     </div>
     <section class="section">
       <div class="contact-panel"><h2>Další fotografie</h2><div class="actions">${button('Galerie města', cityGallery, 'outline')}${button('Galerie Gastro Zlín', gastroGallery, 'outline')}</div></div>
-      <p class="note">Chcete zjistit, co je právě v nabídce? <a href="./nabidka.html">Prohlédněte si nabídku kavárny.</a></p>
+      <p class="note">Fotky zachycují různé návštěvy. <a href="./nabidka.html">Podívejte se na přehled nabídky.</a></p>
     </section>
   </div>`;
 
@@ -127,6 +147,7 @@ const visit = `
       <iframe class="map" src="${mapFrame}" title="Mapa adresy Miriam’s Café" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <section class="section">
+      <div class="visit-photos">${[terrace, interior].map(item => figure(item)).join('')}</div>
       <h2>Před návštěvou</h2>
       ${faq('Je otevřeno i o víkendu?', cafe.hours.slice(1).map(([day, time]) => `${day} ${time}`).join(' · '))}
       ${faq('Kudy se vchází?', `Mapa ukazuje adresu budovy. Pokud si nejste jistí vstupem, zavolejte na ${phone}.`)}
