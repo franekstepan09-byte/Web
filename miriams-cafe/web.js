@@ -13,7 +13,7 @@ menu.addEventListener('keydown', event => {
 
 const map = document.querySelector('.map');
 const mapLink = document.querySelector('#zobrazit-mapu');
-mapLink.addEventListener('click', event => {
+mapLink?.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || map.querySelector('iframe')) return;
   event.preventDefault();
   const frame = document.createElement('iframe');

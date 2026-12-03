@@ -2,6 +2,8 @@
 
 Český prototyp webu kavárny a palačinkárny v Uherském Brodě. Návrh pro provozovatelku připravilo VANTA Studio.
 
+Web má čtyři samostatné stránky. Úvod je v `index.html`, přehled nabídky v `nabidka.html`, fotogalerie v `galerie.html` a pokyny k návštěvě v `navsteva.html`.
+
 ## Místní náhled
 
 Otevřete `miriams-cafe/index.html` v prohlížeči. Pro náhled přes HTTP spusťte z kořene repozitáře:
@@ -16,16 +18,18 @@ Pak otevřete [http://127.0.0.1:8080/miriams-cafe/](http://127.0.0.1:8080/miriam
 
 - V objektu `cafe` na začátku `build.mjs` upravte adresu, telefon, hodiny, Facebook a nabídku. Ze stejné adresy se odvozuje mapa i navigace. Po ověření přesného bodu upravte také proměnné `directions`, `mapLink` a `mapFrame`.
 - Fotky patří do `assets/`. U položek `offer` upravte název souboru, alternativní text a skutečné rozměry. První snímek se použije v úvodu i v galerii. Při výměně fotek aktualizujte také popisky o jejich původu a tabulku níže.
-- Po změnách spusťte `node miriams-cafe/build.mjs` a uložte do Gitu i vygenerovaný `index.html`. Node.js je potřeba jen pro regeneraci HTML. Obsah a kontakty jsou v hotovém HTML dostupné i bez JavaScriptu.
+- Po změnách spusťte `node miriams-cafe/build.mjs` a uložte do Gitu všechny upravené vygenerované stránky. Node.js je potřeba jen pro regeneraci HTML. Obsah a kontakty jsou v hotovém HTML dostupné i bez JavaScriptu.
 
 ## Podklady ověřované 3. prosince 2026
 
 - [Gastro Zlín](https://www.gastrozlin.cz/miriam-s-cafe/) a [turistický portál města](https://www.cojevbrode.cz/kavarny/miriam-s-cafe) uvádějí stejný telefon a běžné hodiny. Gastro Zlín zmiňuje také zmrzlinu. Její dostupnost může být sezónní.
 - Gastro Zlín a [městský podklad, str. 35](https://www.historickasidla.cz/filemanager/files/361783.pdf#page=35) uvádějí Masarykovo náměstí 162. Městský podklad uvádí Naardenskou 161 u podniku U Rochů. Turistický portál a podle dodaných podkladů také [Průvodce Gastrem](https://www.pruvodce-gastrem.cz/cs/uhersky-brod/podniky/kavarny/miriam-s-cafe/informace) uvádějí u kavárny Naardenskou 161. Starší [tržní řád města, str. 8](https://sbirkapp.gov.cz/detail/SPPQ3K5S65FLH3RQ/text#page=8) zmiňuje u Masarykova náměstí 162 vchod z Naardenské ulice.
 - Mapa, její záložní odkaz i trasa používají pracovní adresu Masarykovo náměstí 162, 688 01 Uherský Brod. [Adresní místo eviduje ČÚZK](https://vdprefa.cuzk.gov.cz/vdp/ruian/adresnimista?cisDom=&kodCo=412643&kodOb=592731&mediaType=pdf&nespravny=&ohradaId=&pscAp=&search=&sort=&typSo=#page=5). Umístění zákaznického vstupu a špendlík kavárny musí potvrdit provozovatelka před zveřejněním.
-- Aktuální lístek přímo od kavárny se nepodařilo získat. Zobrazené jsou kategorie palačinky, káva a zákusky. Obsah [Facebookového profilu](https://www.facebook.com/p/Miriams-Cafe-61572758517928/) se při ověřování nepodařilo načíst.
+- Aktuální lístek přímo od kavárny se nepodařilo získat. Přehled nabízí palačinky, kávu, zákusky a dotaz na dostupnost zmrzliny. Příklady servírování a vitrína vycházejí ze starších snímků města. Obsah [Facebookového profilu](https://www.facebook.com/p/Miriams-Cafe-61572758517928/) se při ověřování nepodařilo načíst.
 
 ## Fotografie
+
+Stránka galerie odkazuje přímo na čtyři původní snímky města. Soubory a popisky těchto odkazů se upravují v seznamu `archive` v `build.mjs`. Fotografie z městské galerie čekají na schválení k přímému použití na webu.
 
 | Soubor | Zdroj | Stav |
 | --- | --- | --- |

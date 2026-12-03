@@ -4,94 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Palačinky, káva a zákusky v centru Uherského Brodu. Nabídka, kontakt a otevírací doba Miriam’s Café.">
+  <meta name="description" content="Palačinky, káva a zákusky v centru Uherského Brodu.">
   <meta name="theme-color" content="#faf3e9">
-  <title>Miriam’s Café | Palačinky, káva a zákusky · Uherský Brod</title>
+  <title>Úvod | Miriam’s Café · Uherský Brod</title>
   <link rel="stylesheet" href="./styl.css">
   <script src="./web.js" defer></script>
 </head>
-<body id="uvod">
+<body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#uvod">Miriam’s Café<span>Uherský Brod</span></a>
-      <nav class="desktop-nav" aria-label="Hlavní navigace"><a href="#nabidka">Nabídka</a><a href="#galerie">Galerie</a><a href="#kontakt">Kde nás najdete</a></nav>
-      <a class="button outline header-contact" href="tel:+420736407700">Zavolat</a>
-      <details class="mobile-menu">
-        <summary>Menu</summary>
-        <nav aria-label="Mobilní navigace"><a href="#nabidka">Nabídka</a><a href="#galerie">Galerie</a><a href="#kontakt">Kde nás najdete</a><a href="tel:+420736407700">Zavolat</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Trasa</a></nav>
-      </details>
-    </div>
-  </header>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="./index.html">Miriam’s Café<span>Uherský Brod</span></a>
+    <nav class="desktop-nav" aria-label="Hlavní navigace"><a href="./index.html" aria-current="page">Úvod</a><a href="./nabidka.html">Nabídka</a><a href="./galerie.html">Galerie</a><a href="./navsteva.html">Kde nás najdete</a></nav>
+    <a class="button outline header-contact" href="tel:+420736407700">Zavolat</a>
+    <details class="mobile-menu"><summary>Menu</summary>
+      <nav aria-label="Mobilní navigace"><a href="./index.html" aria-current="page">Úvod</a><a href="./nabidka.html">Nabídka</a><a href="./galerie.html">Galerie</a><a href="./navsteva.html">Kde nás najdete</a><a href="tel:+420736407700">Zavolat</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Trasa</a></nav>
+    </details>
+  </div></header>
   <main id="obsah">
-    <section class="wrap hero" aria-labelledby="titulek">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Kavárna a palačinkárna</p>
-        <h1 id="titulek">Na palačinku<br> <em>do Brodu</em></h1>
-        <p class="lead">Palačinky, káva a zákusky v centru Uherského Brodu.</p>
-        <div class="actions">
-          <a class="button primary" href="#nabidka">Prohlédnout nabídku</a>
-          <a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Naplánovat cestu</a>
-        </div>
-      </div>
-      <figure class="hero-photo">
-        <img src="./assets/palacinky.jpg" alt="Přeložené palačinky s jahodami na modrém talíři" width="1440" height="917" fetchpriority="high">
-        <figcaption>Ilustrační fotografie</figcaption>
-      </figure>
-    </section>
-    <div class="wrap quick" aria-label="Kontakt a běžná otevírací doba">
-      <div><p class="eyebrow">Adresa</p><a href="#kontakt">Masarykovo náměstí 162<br>688 01 Uherský Brod</a></div>
-      <div><p class="eyebrow">Telefon</p><a href="tel:+420736407700">+420 736 407 700</a></div>
-      <div><p class="eyebrow">Otevírací doba</p><dl class="hours"><div><dt>Po–Pá</dt><dd>8:00–18:00</dd></div><div><dt>So</dt><dd>Zavřeno</dd></div><div><dt>Ne</dt><dd>11:00–18:00</dd></div></dl></div>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Kavárna a palačinkárna</p>
+      <h1>Na palačinku<br> <em>do Brodu</em></h1>
+      <p class="lead">Palačinky, káva a zákusky v centru Uherského Brodu.</p>
+      <div class="actions"><a class="button primary" href="./nabidka.html">Prohlédnout nabídku</a><a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Naplánovat cestu</a></div>
     </div>
-    <section class="wrap section" id="nabidka" aria-labelledby="nabidka-titulek">
-      <p class="eyebrow"><span></span> Nabídka</p>
-      <h2 id="nabidka-titulek">Na co máte chuť?</h2>
-      <div class="offer-grid">
-        <article><h3>Palačinky</h3><p>Zastavte se v centru Brodu na palačinku.</p></article><article><h3>Káva</h3><p>Na krátkou pauzu i k něčemu sladkému.</p></article><article><h3>Zákusky</h3><p>Něco sladkého ke kávě.</p></article>
-      </div>
-      <div class="offer-contact">
-        <div><strong>Na aktuální nabídku se nás zeptejte</strong><br><a href="tel:+420736407700">+420 736 407 700</a></div>
-        <a href="https://www.facebook.com/p/Miriams-Cafe-61572758517928/">Sledovat novinky na Facebooku</a>
-      </div>
-    </section>
-    <section class="gallery section" id="galerie" aria-labelledby="galerie-titulek">
-      <div class="wrap">
-        <div class="section-heading"><h2 id="galerie-titulek">Galerie</h2><p>Ilustrační fotografie</p></div>
-        <div class="gallery-grid">
-          <figure><img src="./assets/palacinky.jpg" alt="Přeložené palačinky s jahodami na modrém talíři" width="1440" height="917" loading="lazy" decoding="async"><figcaption>Palačinky</figcaption></figure><figure><img src="./assets/kava.jpg" alt="Káva s mléčnou pěnou ve sklenici na podšálku" width="800" height="1200" loading="lazy" decoding="async"><figcaption>Káva</figcaption></figure><figure><img src="./assets/zakusek.jpg" alt="Kousek piškotového zákusku na talíři vedle šálku" width="800" height="533" loading="lazy" decoding="async"><figcaption>Zákusky</figcaption></figure>
-        </div>
-      </div>
-    </section>
-    <section class="wrap section visit" id="kontakt" aria-labelledby="kontakt-titulek">
-      <div>
-        <p class="eyebrow"><span></span> Návštěva</p>
-        <h2 id="kontakt-titulek">Kde nás najdete</h2>
-        <address>Masarykovo náměstí 162<br>688 01 Uherský Brod<br><a href="tel:+420736407700">+420 736 407 700</a></address>
-        <h3>Otevírací doba</h3>
-        <dl class="hours"><div><dt>Po–Pá</dt><dd>8:00–18:00</dd></div><div><dt>So</dt><dd>Zavřeno</dd></div><div><dt>Ne</dt><dd>11:00–18:00</dd></div></dl>
-        <p class="note">O svátcích se otevírací doba může lišit.</p>
-        <div class="actions"><a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Spustit navigaci</a><a class="button outline" href="https://www.facebook.com/p/Miriams-Cafe-61572758517928/">Facebook</a></div>
-      </div>
-      <div class="map" data-map-src="https://maps.google.com/maps?q=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod&amp;output=embed">
-        <div class="map-intro">
-          <p class="eyebrow">Uherský Brod</p>
-          <p class="map-address">Masarykovo náměstí 162</p>
-          <a class="button outline" href="https://www.google.com/maps/search/?api=1&amp;query=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod" id="zobrazit-mapu">Zobrazit mapu</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap footer-inner">
-      <a class="wordmark" href="#uvod">Miriam’s Café<span>Uherský Brod</span></a>
-      <a href="tel:+420736407700">+420 736 407 700</a>
-      <small>Návrh webu · VANTA Studio</small>
+    <figure class="hero-photo"><img src="./assets/palacinky.jpg" alt="Přeložené palačinky s jahodami na modrém talíři" width="1440" height="917" fetchpriority="high"><figcaption>Ilustrační fotografie</figcaption></figure>
+  </section>
+  <div class="wrap quick" aria-label="Kontakt a běžná otevírací doba">
+    <div><p class="eyebrow">Adresa</p><a href="./navsteva.html">Masarykovo náměstí 162<br>688 01 Uherský Brod</a></div>
+    <div><p class="eyebrow">Telefon</p><a href="tel:+420736407700">+420 736 407 700</a></div>
+    <div><p class="eyebrow">Otevírací doba</p><dl class="hours"><div><dt>Po–Pá</dt><dd>8:00–18:00</dd></div><div><dt>So</dt><dd>Zavřeno</dd></div><div><dt>Ne</dt><dd>11:00–18:00</dd></div></dl></div>
+  </div>
+  <section class="wrap section" id="nabidka">
+    <h2>Na co máte chuť?</h2>
+    <div class="offer-grid">
+      <article><h3><a href="./nabidka.html#palacinky">Palačinky</a></h3><p>Zastavte se v centru Brodu na palačinku.</p></article><article><h3><a href="./nabidka.html#kava">Káva</a></h3><p>Na krátkou pauzu i k něčemu sladkému.</p></article><article><h3><a href="./nabidka.html#zakusky">Zákusky</a></h3><p>Něco sladkého ke kávě.</p></article>
     </div>
-  </footer>
-  <nav class="mobile-actions" aria-label="Rychlé akce">
-    <a class="button outline" href="tel:+420736407700">Zavolat</a>
-    <a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Trasa</a>
-  </nav>
+  </section>
+  <section class="gallery section" id="galerie">
+    <div class="wrap split-feature">
+      <div><h2>Jak to u nás vypadá</h2><p class="lead">Prohlédněte si skutečné snímky palačinek, cukrářské vitríny a posezení z městské fotogalerie.</p><a class="button outline" href="./galerie.html">Otevřít galerii</a></div>
+      <div id="kontakt"><h2>Stavte se v Brodě</h2><p class="lead">Otevírací doba, telefon a trasa na jedno místo.</p><a class="button primary" href="./navsteva.html">Naplánovat návštěvu</a></div>
+    </div>
+  </section></main>
+  <footer><div class="wrap footer-inner">
+    <a class="wordmark" href="./index.html">Miriam’s Café<span>Uherský Brod</span></a><a href="tel:+420736407700">+420 736 407 700</a><small>Návrh webu · VANTA Studio</small>
+  </div></footer>
+  <nav class="mobile-actions" aria-label="Rychlé akce"><a class="button outline" href="tel:+420736407700">Zavolat</a><a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20162%2C%20688%2001%20Uhersk%C3%BD%20Brod">Trasa</a></nav>
 </body>
 </html>
