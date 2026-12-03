@@ -45,19 +45,23 @@ const [fruitCrepe, twoCrepes, pralines, interior] = archive.map((item, index) =>
 }));
 const supplied = (file, title, alt, width, height, category) =>
   ({ src: `./assets/galerie/${file}.jpg`, title, alt, width, height, category });
+const gastroPhoto = (suffix, title, alt, width, height, category) => ({
+  src: `https://www.gastrozlin.cz/image/images/companies/companies/miriams_caf%C3%A9_pala%C4%8Dink%C3%A1rna_kav%C3%A1rna_uhersk%C3%BD_brod${suffix}.jpg/`,
+  title, alt, width, height, category,
+});
 const display = supplied('vitrina-dorty', 'Dorty ve vitríně', 'Cukrářská vitrína s ovocnými dorty a řezy', 554, 554, 'sladke');
-const chocolateCrepe = supplied('palacinka-cokolada', 'Palačinka s čokoládou', 'Palačinka s čokoládovou polevou, jahodou a šlehačkou', 201, 251, 'palacinky');
+const berryCrepe = gastroPhoto('_pala%C4%8Dinka', 'Palačinka s lesním ovocem', 'Palačinka s lesním ovocem a šlehačkou na bílém talíři', 540, 960, 'palacinky');
 const layerCake = supplied('vrstveny-rez', 'Vrstvený řez', 'Kousek vrstveného zákusku na bílém talíři', 183, 275, 'sladke');
-const fruitDrink = supplied('napoj-s-ovocem', 'Nápoj s ovocem', 'Skleněný džbánek s ovocem a květem', 201, 251, 'napoje');
+const fruitDrink = gastroPhoto('_limon%C3%A1da', 'Nápoj s ovocem', 'Džbánek s ovocem vedle skleničky na podnose', 960, 540, 'napoje');
 const sweets = supplied('cokoladove-sladkosti', 'Čokoládové sladkosti', 'Sladkosti v čokoládě s jahodami a kokosem', 201, 251, 'sladke');
-const coffee = supplied('salek-kavy', 'Šálek kávy', 'Káva v bílém šálku s podšálkem', 207, 244, 'napoje');
+const coffee = gastroPhoto('', 'Káva s mléčnou pěnou', 'Káva ve vysoké sklenici vedle sklenky vody a jídelního lístku', 1321, 1980, 'napoje');
 const chocolateCake = supplied('cokoladovy-dort', 'Čokoládový dort', 'Kousek čokoládového dortu s čokoládovými hoblinami', 259, 194, 'sladke');
 const counter = supplied('pult-kavarny', 'U pultu', 'Pult kavárny s prosklenou vitrínou a palačinkou v krabičce', 399, 501, 'posezeni');
-const terrace = supplied('venkovni-posezeni', 'Posezení před kavárnou', 'Stolky pod slunečníky před vstupem do kavárny', 299, 168, 'posezeni');
-const galleryPhotos = [fruitCrepe, display, coffee, interior, chocolateCrepe, layerCake, fruitDrink, twoCrepes, chocolateCake, sweets, pralines, terrace, counter];
+const terrace = gastroPhoto('_vchod', 'Posezení před kavárnou', 'Stolky pod slunečníky před vstupem do kavárny', 1980, 1278, 'posezeni');
+const galleryPhotos = [fruitCrepe, display, coffee, interior, berryCrepe, fruitDrink, twoCrepes, terrace, pralines, counter, layerCake, chocolateCake, sweets];
 const categories = [['vse', 'Vše'], ['palacinky', 'Palačinky'], ['sladke', 'Sladké'], ['napoje', 'Nápoje'], ['posezeni', 'Posezení']];
 const figure = (item, attributes = '') =>
-  `<figure${attributes ? ` ${attributes}` : ''}>${photo(item)}<figcaption>${item.title}</figcaption></figure>`;
+  `<figure${attributes ? ` ${attributes}` : ''}>${item.width < 300 ? `<div class="photo-mat">${photo(item)}</div>` : photo(item)}<figcaption>${item.title}</figcaption></figure>`;
 const wordmark = `<a class="wordmark" href="./index.html">${cafe.name}<span>${cafe.city}</span></a>`;
 const nav = current => pages.map(({ file, title }) =>
   `<a href="./${file}"${file === current ? ' aria-current="page"' : ''}>${title}</a>`).join('');

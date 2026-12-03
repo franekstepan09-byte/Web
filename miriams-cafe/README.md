@@ -29,12 +29,13 @@ Pak otevřete [http://127.0.0.1:8080/miriams-cafe/](http://127.0.0.1:8080/miriam
 
 ## Fotografie
 
-Galerie zobrazuje třináct fotografií ve čtyřech kategoriích. Devět dodaných fotografií se načítá místně. Čtyři archivní fotky z městského turistického portálu potřebují internet. Web sjednocuje ořez a jemně upravuje jas a barvy pomocí CSS.
+Galerie zobrazuje třináct fotografií ve čtyřech kategoriích. Pět dodaných fotografií se načítá místně. Osm archivních snímků z městského portálu a Gastro Zlín potřebuje internet. Web sjednocuje ořez a jemně upravuje jas a barvy pomocí CSS. Tři malé snímky sladkostí zobrazuje celé v rámečku s omezenou velikostí.
 
 | Fotografie | Zdroj | Použití |
 | --- | --- | --- |
 | Palačinka s ovocem, dvojice palačinek, vitrína s pralinkami a interiér | [Turistický portál města](https://www.cojevbrode.cz/kavarny/miriam-s-cafe) | Úvod, nabídka, galerie a návštěva. Dvě dodané kopie interiéru a vitríny nahrazují ostřejší verze z portálu. |
-| `assets/galerie/` | Fotografie dodané k prototypu | Dorty ve vitríně, palačinka s čokoládou, vrstvený řez, ovocný nápoj, čokoládové sladkosti, káva, čokoládový dort, pult a venkovní posezení. |
+| Káva s mléčnou pěnou, nápoj s ovocem, palačinka s lesním ovocem a venkovní posezení | [Gastro Zlín](https://www.gastrozlin.cz/miriam-s-cafe/) | Ostřejší archivní snímky pro nabídku, galerii a návštěvu. |
+| `assets/galerie/` | Fotografie dodané k prototypu | Dorty ve vitríně, vrstvený řez, čokoládové sladkosti, čokoládový dort a pult. |
 
 Před zveřejněním potvrďte původ dodaných fotek a práva k použití všech snímků. Fotky dokládají vzhled zachycených produktů, aktuální dostupnost ověřte u obsluhy. Písma Fraunces a DM Sans jsou přiložena s licencemi SIL OFL.
 
