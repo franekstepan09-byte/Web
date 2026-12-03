@@ -18,7 +18,6 @@ const cafe = {
 const address = `${cafe.street}, ${cafe.postalCode} ${cafe.city}`;
 const query = encodeURIComponent(address);
 const directions = `https://www.google.com/maps/dir/?api=1&amp;destination=${query}`;
-const mapLink = `https://www.google.com/maps/search/?api=1&amp;query=${query}`;
 const mapFrame = `https://maps.google.com/maps?q=${query}&amp;output=embed`;
 const tel = `tel:${cafe.phone.replaceAll(' ', '')}`;
 const phone = `<a href="${tel}">${cafe.phone}</a>`;
@@ -35,10 +34,10 @@ const pages = [
 const cityGallery = 'https://www.cojevbrode.cz/kavarny/miriam-s-cafe';
 const gastroGallery = 'https://www.gastrozlin.cz/miriam-s-cafe/';
 const archive = [
-  { title: 'Palačinka s ovocem', text: 'Palačinka se šlehačkou a ovocem na talíři.', file: '12046763-904916536240850-8497616433471788486-n.jpg' },
-  { title: 'Dvě palačinky', text: 'Dvě různá servírování s ovocem a polevou.', file: '12109180-919792764753227-5882005764561754100-n.jpg' },
-  { title: 'Cukrářská vitrína', text: 'Pralinky a další drobné sladkosti ve vitríně na starším snímku.', file: '15109633-1164617946937373-8158579195861424643-n.jpg' },
-  { title: 'Posezení uvnitř', text: 'Stolky a lavice v prostoru kavárny.', file: '10982162-822713817794456-7762001877677991619-o.jpg' },
+  { title: 'Palačinka s ovocem', alt: 'Palačinka se šlehačkou, jahodami a kiwi na bílém talíři', file: '12046763-904916536240850-8497616433471788486-n.jpg', width: 960, height: 720 },
+  { title: 'Dvě palačinky', alt: 'Dva talíře s palačinkami, ovocem a čokoládovou nebo ovocnou polevou', file: '12109180-919792764753227-5882005764561754100-n.jpg', width: 960, height: 720 },
+  { title: 'Cukrářská vitrína', alt: 'Řady čokoládových pralinek v prosklené vitríně', file: '15109633-1164617946937373-8158579195861424643-n.jpg', width: 960, height: 757 },
+  { title: 'Posezení uvnitř', alt: 'Stolky, bílé židle a lavice s malinovými polštáři', file: '10982162-822713817794456-7762001877677991619-o.jpg', width: 1000, height: 559 },
 ];
 const archiveUrl = item => `https://www.cojevbrode.cz/files/contentGallery/view/${item.file}`;
 const wordmark = `<a class="wordmark" href="./index.html">${cafe.name}<span>${cafe.city}</span></a>`;
@@ -104,9 +103,9 @@ const menu = `
 const gallery = `
   <div class="wrap">
     ${heading('Galerie Miriam’s Café', 'Palačinky, sladkosti i posezení na skutečných snímcích z fotogalerie města Uherský Brod.')}
-    <p class="gallery-note">Fotografie zachycují dřívější podobu nabídky a prostoru. Odkazy vedou přímo na původní snímky.</p>
+    <p class="gallery-note">Archivní snímky z <a href="${cityGallery}">turistického portálu města</a>.</p>
     <div class="archive-grid">
-      ${archive.map(item => `<article><h2>${item.title}</h2><p>${item.text}</p><a class="button outline" href="${archiveUrl(item)}" aria-label="Otevřít fotku: ${item.title}">Otevřít fotku</a></article>`).join('')}
+      ${archive.map(item => `<figure><img src="${archiveUrl(item)}" alt="${item.alt}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async"><figcaption>${item.title}</figcaption></figure>`).join('')}
     </div>
     <section class="section">
       <div class="contact-panel"><h2>Další fotografie</h2><div class="actions">${button('Galerie města', cityGallery, 'outline')}${button('Galerie Gastro Zlín', gastroGallery, 'outline')}</div></div>
@@ -125,10 +124,7 @@ const visit = `
         <p class="note">O svátcích se otevírací doba může lišit.</p>
         <div class="actions">${button('Spustit navigaci', directions)}${button('Facebook', cafe.facebook, 'outline')}</div>
       </div>
-      <div class="map" data-map-src="${mapFrame}">
-        <div class="map-intro"><p class="eyebrow">${cafe.city}</p><p class="map-address">${cafe.street}</p>
-        <a class="button outline" href="${mapLink}" id="zobrazit-mapu">Zobrazit mapu</a></div>
-      </div>
+      <iframe class="map" src="${mapFrame}" title="Mapa adresy Miriam’s Café" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <section class="section">
       <h2>Před návštěvou</h2>

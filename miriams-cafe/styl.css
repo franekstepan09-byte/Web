@@ -63,7 +63,7 @@ img { display: block; width: 100%; }
 .hero { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: clamp(1.75rem, 5vw, 5rem); padding-block: clamp(2rem, 5vw, 4.5rem) 2rem; }
 .eyebrow { color: var(--berry); font-weight: 800; font-size: .875rem; letter-spacing: .105em; text-transform: uppercase; }
 .eyebrow span { display: inline-block; vertical-align: middle; width: 1.5rem; height: 1px; margin-right: .4rem; background: currentColor; }
-h1, h2, h3, .map-address { font-family: var(--serif); font-weight: 620; line-height: 1.06; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 620; line-height: 1.06; }
 h1 { margin-top: 1rem; font-size: clamp(2.6rem, 6vw, 5.85rem); letter-spacing: -.055em; }
 h1 em { color: var(--berry); font-style: normal; }
 .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); margin-block: 1.25rem 1.5rem; max-width: 24rem; }
@@ -103,11 +103,7 @@ h3 { font-size: 1.6rem; }
 .visit address { font-style: normal; margin-block: 1rem; }
 .visit h3 { margin-bottom: .55rem; }
 .note { margin-block: .65rem 1.15rem; }
-.map { overflow: hidden; min-height: 23rem; display: grid; place-content: center; border: 1px solid var(--line); border-radius: 1rem; background: var(--blush); text-align: center; }
-.map-intro { padding: 1.1rem; }
-.map-address { font-size: clamp(1.4rem, 3vw, 2.15rem); margin-block: .5rem 1rem; }
-.map:has(iframe) { display: block; }
-.map iframe { display: block; width: 100%; height: 20rem; border: 0; }
+.map { display: block; width: 100%; height: clamp(19rem, 36vw, 30rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--blush); }
 footer { border-top: 1px solid var(--line); background: var(--paper); }
 .footer-inner { flex-wrap: wrap; padding-block: 1.55rem; }
 footer small { color: var(--muted); }
@@ -127,7 +123,6 @@ footer small { color: var(--muted); }
   h1 { font-size: clamp(2.75rem, 9.5vw, 4.4rem); }
   .hero-photo img { aspect-ratio: 1.35; }
   .visit { grid-template-columns: 1fr; }
-  .map { min-height: 16rem; }
 }
 
 @media (max-width: 525px) {
@@ -153,10 +148,10 @@ footer small { color: var(--muted); }
 .section-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
 .section-links a { color: var(--berry); border: 1px solid var(--line); background: var(--paper); padding: .5rem .85rem; border-radius: 100px; font-weight: 750; }
 .menu-grid, .archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.menu-card, .archive-grid article { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
-.menu-card > div, .archive-grid article { padding: clamp(1.15rem, 3vw, 2rem); }
-.menu-card p, .archive-grid p { margin-top: .75rem; color: var(--muted); }
-.menu-card h2, .archive-grid h2, .visit-details h2, .contact-panel h2 { font-size: clamp(1.65rem, 3.5vw, 2.65rem); }
+.menu-card, .archive-grid figure { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+.menu-card > div { padding: clamp(1.15rem, 3vw, 2rem); }
+.menu-card p { margin-top: .75rem; color: var(--muted); }
+.menu-card h2, .visit-details h2, .contact-panel h2 { font-size: clamp(1.65rem, 3.5vw, 2.65rem); }
 .menu-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.07fr .93fr; align-items: center; background: var(--blush); }
 .menu-card img { object-fit: cover; aspect-ratio: 2 / 1; height: auto; }
 .menu-card#kava img { object-position: center 70%; }
@@ -169,9 +164,8 @@ footer small { color: var(--muted); }
 .faq summary { cursor: pointer; font-weight: 750; }
 .faq p { margin-top: .6rem; }
 .gallery-note { margin-bottom: 1.4rem; color: var(--muted); max-width: 39rem; }
-.archive-grid article { display: flex; flex-direction: column; align-items: flex-start; }
-.archive-grid article .button { margin-top: auto; }
-.archive-grid article p { margin-bottom: 1.25rem; }
+.archive-grid img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: var(--blush); }
+.archive-grid figcaption { padding: .8rem 1rem; font: 620 1.35rem/1.2 var(--serif); }
 
 @media (max-width: 850px) {
   .desktop-nav { gap: .85rem; }
