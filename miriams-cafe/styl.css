@@ -1,21 +1,21 @@
 @font-face {
   font-family: Fraunces; src: url('./assets/fraunces-latin-ext.woff2') format('woff2');
-  font-weight: 100 900; font-display: swap;
+  font-weight: 100 900; font-display: optional;
   unicode-range: U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113;
 }
 @font-face {
   font-family: Fraunces; src: url('./assets/fraunces-latin.woff2') format('woff2');
-  font-weight: 100 900; font-display: swap;
+  font-weight: 100 900; font-display: optional;
   unicode-range: U+0000-00FF,U+2000-206F;
 }
 @font-face {
   font-family: 'DM Sans'; src: url('./assets/dm-sans-latin-ext.woff2') format('woff2');
-  font-weight: 100 1000; font-display: swap;
+  font-weight: 100 1000; font-display: optional;
   unicode-range: U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113;
 }
 @font-face {
   font-family: 'DM Sans'; src: url('./assets/dm-sans-latin.woff2') format('woff2');
-  font-weight: 100 1000; font-display: swap;
+  font-weight: 100 1000; font-display: optional;
   unicode-range: U+0000-00FF,U+2000-206F;
 }
 

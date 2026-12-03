@@ -49,3 +49,11 @@ Před zveřejněním potvrďte původ dodaných fotek a práva k použití všec
 ## Kontrola náhledu
 
 V Chromu ověřeny šířky 360, 768 a 1440 px, fotografie, viditelný fokus, mobilní menu, spodní lišta, kontaktní údaje bez JavaScriptu a parametry odkazů na telefon, Facebook, mapu a trasu. Obsah Facebooku a přesný vstup čekají na potvrzení. Prošly také tři původní testy repozitáře a jeho kontroly syntaxe.
+
+## SEO a schválené spuštění
+
+Výchozí příkaz `node miriams-cafe/build.mjs` zachová na všech stránkách `noindex`. Procházení v `robots.txt` zůstává povolené, aby robot mohl značku přečíst. Výchozí `sitemap.xml` neobsahuje žádné URL k indexaci a neposílá se do Search Console. [Dokumentace Google k noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+
+Po potvrzení adresy a schválení zveřejnění nastavte v prostředí `MIRIAMS_SITE_URL` na skutečnou HTTPS adresu složky webu a spusťte `node miriams-cafe/build.mjs --public`. Příkaz zapíše čtyři absolutní kanonické URL do HTML, Open Graph i sitemapy a odebere `noindex`. Pokud chcete zkontrolovat metadata v náhledu, lze zadat stejnou adresu i bez přepínače `--public`. Na hostingu v podsložce patří pravidla do `robots.txt` v kořeni hostitele. Řádek `Sitemap:` přidejte do jeho existujícího souboru, pokud ho spravujete. [Kanonické URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Sitemapy](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+V Google Search Console ověřte vlastnictví domény přes DNS. Při použití metaznačky pro službu s předponou URL zadejte hodnotu `content` od Googlu do `MIRIAMS_GOOGLE_VERIFICATION` před sestavením. Po schváleném nasazení zkontrolujte skutečné adresy nástrojem Kontrola adresy URL, ověřte JSON-LD v Rich Results Testu a odešlete veřejnou sitemapu. [Ověření vlastnictví](https://support.google.com/webmasters/answer/9008080) · [Lokální strukturovaná data](https://developers.google.com/search/docs/appearance/structured-data/local-business)
