@@ -5,4 +5,5 @@ data/
 public/uploads/
 .test-data-*/
 .local-preview-*/
+.local-audit-running/
 .DS_Store

@@ -27,7 +27,7 @@ function send(res, status, type, body, headers = {}) {
     'Referrer-Policy':'strict-origin-when-cross-origin',
     'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()',
     'Cross-Origin-Opener-Policy':'same-origin',
-    'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' https://impro.usercontent.one data:; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https://maps.google.com"
+    'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' https://impro.usercontent.one; script-src 'self'; style-src 'self'; connect-src 'self'"
   };
   if (process.env.NODE_ENV === 'production' && origin.startsWith('https://')) security['Strict-Transport-Security'] = 'max-age=31536000';
   const compressible=/^(text\/|application\/(json|javascript|xml))/.test(type);
@@ -49,6 +49,7 @@ async function submit(req, res) {
   const ip = req.socket.remoteAddress;
   let record = attempts.get(ip);
   if (!record || record.until <= Date.now()) {
+    if (attempts.size >= 5000 && !attempts.has(ip)) return report(req,res,503,'Formulář je dočasně přetížený. Zkuste to později.');
     record = {count:0,until:Date.now()+period};
     attempts.set(ip,record);
   }
