@@ -1,0 +1,1 @@
+<?php get_header(); ?><main id="obsah" class="wrap section error-404"><p class="kicker">Chyba 404</p><h1>Tady jsme stránku nenašli.</h1><p>Odkaz už nemusí platit. Pokračovat můžete z úvodní stránky.</p><a class="button" href="<?php echo esc_url(home_url('/')); ?>">Přejít na úvod</a></main><?php get_footer(); ?>

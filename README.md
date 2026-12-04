@@ -17,6 +17,10 @@ Otevřete http://127.0.0.1:3000/. Kontroly spustíte příkazy `npm run lint` a 
 
 V souboru `content.mjs` upravíte služby, adresy, kontakty, popisky projektů a odkazy na obrázky. Rozvržení, texty jednotlivých stránek a údaje pro vyhledávače jsou v `pages.mjs`. Úpravy může majitel provádět v českých textových polích přímo v tomto repozitáři s přihlášením k účtu GitHub a s oprávněním k zápisu. Vlastní administrační rozhraní web nemá.
 
+Porovnání možností redakčního systému, doporučená varianta a bezpečný plán přechodu jsou v [CMS-PLAN.md](CMS-PLAN.md). Současný projekt je prototyp bez administračního rozhraní; samotný kód proto zatím nesplňuje požadavek na snadnou správu obsahu zákazníkem.
+
+Přenosná WordPress šablona a doplněk pro služby, realizace a poptávkový formulář jsou připravené v adresáři [wordpress](wordpress/). Jde o samostatnou variantu pro testovací instalaci; na živý web se nic nenahrálo. Postup instalace a seznam zbývajících ověření jsou v [wordpress/README.md](wordpress/README.md).
+
 Podklady pocházejí z původního webu stolarnazlin.cz. Obrazové ukázky zatím používají jeho CDN. Před nasazením potvrďte, které snímky zachycují hotové zakázky, a dodejte originály pro místní WebP nebo AVIF. Doplňte také snímky interiérových prvků a zádveří, pokud jsou k dispozici. Otevírací doba na původním webu nebyla uvedena.
 
 ## Formulář

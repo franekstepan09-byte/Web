@@ -19,7 +19,16 @@ const cleanup = setInterval(() => {
 cleanup.unref();
 
 function send(res, status, type, body, headers = {}) {
-  res.writeHead(status, {'Content-Type':type+'; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin',...headers});
+  const security = {
+    'X-Content-Type-Options':'nosniff',
+    'X-Frame-Options':'DENY',
+    'Referrer-Policy':'strict-origin-when-cross-origin',
+    'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()',
+    'Cross-Origin-Opener-Policy':'same-origin',
+    'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' https://impro.usercontent.one data:; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https://maps.google.com"
+  };
+  if (process.env.NODE_ENV === 'production' && origin.startsWith('https://')) security['Strict-Transport-Security'] = 'max-age=31536000';
+  res.writeHead(status, {'Content-Type':type+'; charset=utf-8',...security,...headers});
   res.end(body);
 }
 function report(req, res, status, message) {
@@ -79,7 +88,7 @@ const server = createServer(async (req,res) => {
     const path = url.pathname;
     if (req.method === 'POST' && path === '/api/poptavka') return await submit(req,res);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res,405,'text/plain','Tato metoda není povolena.');
-    if (Object.hasOwn(publicFiles,path)) return send(res,200,...publicFiles[path]);
+    if (Object.hasOwn(publicFiles,path)) return send(res,200,...publicFiles[path],{'Cache-Control':'public, max-age=86400'});
     if (path === '/robots.txt') return send(res,200,'text/plain', indexable ? 'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n');
     if (path === '/sitemap.xml') return send(res,200,'application/xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(nav).map(key=>'<url><loc>'+escape(origin+key)+'</loc></url>').join('')+'</urlset>');
     return send(res,Object.hasOwn(nav,path)?200:404,'text/html',render(url,origin,indexable),indexable?{}:{'X-Robots-Tag':'noindex, nofollow'});
