@@ -1,8 +1,8 @@
 # JK Stolárna
 
-Český firemní web pro zakázkovou výrobu kuchyní a nábytku. Pět veřejných stránek, serverový poptávkový formulář a portfolio.
+Český firemní web pro zakázkovou výrobu kuchyní a nábytku. Původní naprogramovaná varianta zůstává aktivní; adresář `wordpress/` je samostatná záložní varianta a web ji nepoužívá.
 
-## Spuštění
+## Požadavky a spuštění
 
 Vyžaduje Node.js 22 nebo novější. Instalace balíčků není potřeba.
 
@@ -11,24 +11,36 @@ cp .env.example .env
 node --env-file-if-exists=.env server.mjs
 ```
 
-Otevřete http://127.0.0.1:3000/. Kontroly spustíte příkazy `npm run lint` a `npm test` nebo přímo příkazem `node --test`. Aplikace se spouští ze zdrojů bez kompilace.
+Veřejný web otevřete na `http://127.0.0.1:3000/`, administrační rozhraní na `/admin`. Bez nastavení `ADMIN_USERNAME` a `ADMIN_PASSWORD` administrace přihlášení nepovolí. Pro lokální použití si zvolte vlastní dlouhé heslo; nepřidávejte soubor `.env` do Gitu. Přístup k `/admin` v produkci vždy provozujte přes HTTPS.
 
 ## Správa obsahu
 
-V souboru `content.mjs` upravíte služby, adresy, kontakty, popisky projektů a odkazy na obrázky. Rozvržení, texty jednotlivých stránek a údaje pro vyhledávače jsou v `pages.mjs`. Úpravy může majitel provádět v českých textových polích přímo v tomto repozitáři s přihlášením k účtu GitHub a s oprávněním k zápisu. Vlastní administrační rozhraní web nemá.
+Administrace je v češtině a umožňuje upravovat obsah pěti stránek, služby, realizace, reference, kontakty a SEO. Správce může zakládat účty s rolí správce, editora nebo čtenáře a měnit jejich oprávnění. Editoři ukládají návrhy, správci publikují a spravují účty, čtenáři mohou pouze zobrazovat obsah. Fotografie lze nahrát jako JPG, PNG nebo WebP do 8 MB a použít jejich cestu v položkách. Uložené změny zůstávají jako návrh, lze si je prohlédnout přes náhled, a na veřejný web se přenesou až tlačítkem **Publikovat uložené změny**. Odstranění položek i fotografií se také projeví až po publikování.
 
-Porovnání možností redakčního systému, doporučená varianta a bezpečný plán přechodu jsou v [CMS-PLAN.md](CMS-PLAN.md). Současný projekt je prototyp bez administračního rozhraní; samotný kód proto zatím nesplňuje požadavek na snadnou správu obsahu zákazníkem.
+Data se ukládají do `data/content.json`, uživatelské účty do `data/admin-users.json` a fotografie do `public/uploads/`. Cesty jsou konfigurovatelné přes `CONTENT_FILE`, `ADMIN_USERS_FILE` a `UPLOAD_DIR`; adresáře jsou v `.gitignore`. Stáhnutá JSON záloha obsahuje texty i zakódované nahrané fotografie a lze ji obnovit v administraci. Ukládání obsahu i uživatelů používá dočasný soubor a atomické přejmenování; hosting musí podporovat zápis do trvalého úložiště.
 
-Přenosná WordPress šablona a doplněk pro služby, realizace a poptávkový formulář jsou připravené v adresáři [wordpress](wordpress/). Jde o samostatnou variantu pro testovací instalaci; na živý web se nic nenahrálo. Postup instalace a seznam zbývajících ověření jsou v [wordpress/README.md](wordpress/README.md).
+Přihlašovací heslo se při startu odvodí pomocí scrypt a náhodné soli v paměti. Relace jsou náhodné, osmihodinové a uložené pouze v paměti procesu; restart serveru všechny relace ukončí. Administrace používá HttpOnly/SameSite cookie, CSRF tokeny, omezení pokusů o přihlášení, escaping textu a kontrolu typu a velikosti nahraných obrázků.
 
-Podklady pocházejí z původního webu stolarnazlin.cz. Obrazové ukázky zatím používají jeho CDN. Před nasazením potvrďte, které snímky zachycují hotové zakázky, a dodejte originály pro místní WebP nebo AVIF. Doplňte také snímky interiérových prvků a zádveří, pokud jsou k dispozici. Otevírací doba na původním webu nebyla uvedena.
+## Poptávkový formulář a SMTP
 
-## Formulář
+Výchozí `SMTP_MODE=test` znamená, že se poptávka **neodešle** a návštěvník nedostane falešné potvrzení o doručení. Po potvrzení firemní schránky nastavte v prostředí hostingu `SMTP_MODE=smtp`, `SMTP_HOST`, `SMTP_PORT=465`, `SMTP_USER`, `SMTP_PASSWORD`, `INQUIRY_FROM` a `INQUIRY_TO`. Přihlašovací údaje k SMTP ukládejte pouze do tajných proměnných hostingu. Server používá implicitní TLS na portu 465 a potvrzení zobrazí teprve poté, co SMTP server zprávu přijme. Je potřeba ověřit doménu odesílatele i dostupnost odchozího TLS spojení z hostingu.
 
-V Resend ověřte doménu odesílatele. V prostředí serveru nastavte `RESEND_API_KEY`, `INQUIRY_FROM` (ověřená adresa odesílatele) a `INQUIRY_TO` (schránka příjemce). Tajné hodnoty uchovávejte mimo Git. Server potvrzuje odeslání až po přijetí požadavku poskytovatelem. Doručení do cílové schránky ověřte kontrolní poptávkou po nastavení služby.
+Formulář ověřuje jméno, e-mail, telefon, typ zakázky a text, omezuje velikost i počet pokusů a má honeypot proti spamu. Před produkčním zveřejněním je nutné doplnit skutečné informace o zpracovateli e-mailu a dobu uchování údajů v zásadách ochrany osobních údajů.
 
-Formulář omezuje velikost požadavku a počet pokusů a má skryté pole pro omezení spamu. Při nasazení více instancí nebo provozu za reverzní proxy nastavte omezení požadavků i na proxy podle skutečné klientské IP. Před zveřejněním doplňte informace o poskytovateli e-mailů a skutečné době uchování osobních údajů.
+## SEO, výkon a testy
 
-## Nasazení
+Veřejné stránky mají vlastní titulek a popis, canonical URL, sitemapu, robots.txt, Open Graph metadata, JSON-LD strukturovaná data, sémantické nadpisy a alternativní popisy fotografií. Ve výchozím stavu web zakazuje indexaci; po obsahové kontrole nastavte `INDEX_SITE=1`. Před spuštěním potvrďte kanonickou doménu v `SITE_URL`.
 
-Nasaďte na hosting s procesem Node.js. Nastavte `HOST=0.0.0.0`, požadovaný `PORT` a skutečnou veřejnou adresu v `SITE_URL`. HTTPS zajistí hosting nebo reverzní proxy. Náhled má ve výchozím stavu zakázanou indexaci. Pro veřejný web po obsahové kontrole nastavte `INDEX_SITE=1`. Zákaz indexace neomezuje přístup k náhledu. Pro soukromý náhled zapněte ověření přístupu u hostingu.
+Obrázky mají rozměry, lazy loading mimo úvodní fotografii a animace respektují `prefers-reduced-motion`. Responzivní styly jsou v `public/styl.css`.
+
+```sh
+node --check server.mjs
+node --check admin.mjs
+node --check pages.mjs
+node --check smtp.mjs
+node --test
+```
+
+## Hosting a produkční spuštění
+
+Současná Node varianta vyžaduje hosting, který dovolí spustit trvalý proces Node.js 22+, poskytne HTTPS, bezpečné proměnné prostředí a trvalé zapisovatelné úložiště pro JSON a fotografie. V produkci nastavte `NODE_ENV=production`, aby se zapnuly zabezpečené cookies a HSTS. SMTP port 465 musí být dostupný pro odchozí spojení. Pokud zvolený tarif Webglobe podporuje pouze PHP/MySQL nebo neumožňuje trvalé úložiště, tento projekt na něm bez úpravy architektury nepoběží. Před nasazením je třeba od Webglobe potvrdit přesný tarif, Node runtime, persistentní disk, limity uploadů, HTTPS a odchozí SMTP. Pokud aplikace poběží za reverzní proxy nebo na více procesech, nastavte omezení formuláře také na proxy a použijte sdílené úložiště relací a obsahu. Nasazení, DNS ani živý web se tímto repozitářem nemění.

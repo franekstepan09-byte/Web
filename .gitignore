@@ -1,4 +1,8 @@
 .env
 server*.log
 node_modules/
+data/
+public/uploads/
+.test-data-*/
+.local-preview-*/
 .DS_Store

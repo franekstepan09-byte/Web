@@ -1,44 +1,34 @@
-# Správa obsahu a nasazení
+# Administrace, databáze a nasazení
 
-## Stav současného prototypu
+## Aktuální implementace
 
-- Server je vlastní aplikace Node.js bez externích balíčků. `package.json` vyžaduje Node.js 22 nebo novější.
-- Texty, fotografie, služby, kontakty a otázky jsou v `content.mjs` a `pages.mjs`.
-- Projekt nemá přihlašování, administrační rozhraní ani databázi. Editace přes GitHub není vhodná pro běžnou správu obsahu.
-- Připravena je samostatná WordPress varianta: šablona v `wordpress/wp-content/themes/jk-stolarna` a doplněk v `wordpress/wp-content/plugins/jk-stolarna-content`. Šablona spravuje veřejné stránky; doplněk přidává editovatelné služby, realizace s kategoriemi a poptávkový formulář.
-- WordPress balíček nebyl spuštěn v lokálním ani Webglobe WordPress prostředí: toto zařízení nemá PHP ani nakonfigurovanou WordPress databázi. Nutný je test v oddělené kopii hostingu před jakoukoliv migrací.
-- Poptávkový formulář je připravený, ale e-mail se odešle až po nastavení `RESEND_API_KEY`, `INQUIRY_FROM` a `INQUIRY_TO`.
-- Náhled nepovoluje indexaci. Produkční indexaci je třeba povolit až po obsahové kontrole.
+Aktivní web zůstává vlastní aplikace Node.js 22+ bez externích balíčků. WordPress adresář je pouze samostatná záložní varianta; aktuální server ho nepoužívá. Vlastní administrace na `/admin` pracuje s JSON soubory a nahranými fotografiemi. Obsah se edituje jako návrh, má náhled a zveřejní se až po akci správce.
 
-## Porovnání možností
+## Úložiště a hosting
 
-| Varianta | Výhody | Rizika a náklady | Hodnocení pro tento projekt |
+| Varianta | Výhody | Požadavky / omezení | Hodnocení |
 | --- | --- | --- | --- |
-| WordPress | Česká administrace, úprava stránek a médií, lze přidat správu realizací a služeb; Webglobe popisuje instalaci přes CMS instalátor. | Vyžaduje vhodný hosting s PHP, databází a HTTPS; nutné aktualizovat WordPress, téma a pluginy. Design je třeba převést do WordPress šablony. | Doporučená varianta, pokud ji umožní konkrétní hostingový tarif. |
-| Vlastní administrace v Node.js | Nejlépe zachová současný návrh a umožní přesně přizpůsobené formuláře. | Je nutné postavit a dlouhodobě zabezpečovat přihlášení, role, editor, správu médií, ukládání dat, zálohy i aktualizace. Kompatibilita Node.js s tarifem není potvrzená. | Nedoporučuji bez potvrzení podpory Node.js a rozpočtu na údržbu. |
-| Webglobe WebEditor / jiný editor | Snadná správa pro netechnického uživatele, správa může být v jednom účtu. | Současné rozvržení by se pravděpodobně muselo znovu sestavit v editoru; přesnou přenositelnost šablony a funkčnosti je nutné ověřit. | Záložní varianta, pokud klient upřednostní editor hostingu před WordPressem. |
+| Node.js + současné JSON úložiště | Zachová stávající vzhled i implementaci; nevyžaduje externí službu; má českou administraci, média, uživatelské role, zálohu a formulář. | Hosting musí spustit trvalý proces Node.js 22+, poskytovat HTTPS, bezpečné proměnné prostředí a trvalý zapisovatelný disk. JSON ukládání je vhodné pro menší web s jedním procesem; nehodí se pro horizontálně škálovaný provoz nebo rozsáhlý katalog. | Preferovaná testovací varianta do potvrzení tarifu Webglobe. |
+| Node.js + MySQL/MariaDB | Transakce, souběžné úpravy, lepší dotazování a možnost pozdějšího růstu. | Je potřeba ověřit, že tarif zpřístupňuje databázi z Node procesu; následně navrhnout migrace a převod JSON dat. | Možné zvolit až po potvrzení databáze a potřeb. |
+| PHP + MySQL | Běžný model sdíleného hostingu; Webglobe může poskytovat PHP a databázi podle konkrétního tarifu. | Aktuální kód je Node.js; přepis nebo WordPress migrace by měnily architekturu a vyžadovaly novou akceptaci. | Zatím neprovádět. |
 
-## Doporučení
+Od Webglobe je třeba zjistit přesný tarif, dostupnost Node runtime a jeho verzi, způsob spuštění, persistentní disk, limit a umístění uploadů, HTTPS, proměnné prostředí, odchozí TLS/SMTP port 465 a případně dostupnost MySQL. Do té doby se nemění DNS ani živý web a nepřevádí se databáze.
 
-Použít WordPress na současném Webglobe hostingu, pokud konkrétní tarif splňuje požadavky WordPressu a hosting dovolí instalaci do bezpečného testovacího umístění. Připravený doplněk zpřístupňuje služby, realizace a kategorie realizací a při aktivaci na prázdné testovací instalaci založí počáteční obsah. Stránky a fotografie se spravují přes editor WordPressu; kontakty a text o soukromí přes nastavení šablony. Správa referencí v připravené šabloně zatím není; reference se nesmějí doplňovat bez ověřených podkladů.
+## Co stále vyžaduje potvrzení zákazníka
 
-Oficiální požadavky WordPressu zahrnují PHP, MySQL nebo MariaDB a HTTPS: <https://developer.wordpress.org/advanced-administration/before-install/>. Webglobe popisuje instalaci CMS a upozorňuje, že cílový adresář musí být před instalací prázdný: <https://www.webglobe.cz/poradna/jak-nainstalovat-redakcni-system-cms>.
+- Přesný hostingový tarif a možnost bezpečné testovací subdomény.
+- Konečné texty, fotky a oprávnění k jejich použití.
+- Které části obsahu chce zákazník spravovat a zda mu navržené role vyhovují.
+- Cílová e-mailová schránka, SMTP host, uživatelské jméno/heslo a povolené odesílání na portu 465. Přihlašovací údaje poskytnout pouze bezpečně a vložit jako tajné proměnné hostingu, nikdy do Gitu ani e-mailu.
+- Poskytovatel e-mailu a doba uchování údajů pro dokončení informací o soukromí.
+- Potvrzení finálního vzhledu a termínu spuštění.
 
-## Co je třeba ověřit před migrací
+## Bezpečný postup
 
-1. Přesný název tarifu Webglobe, verzi PHP, dostupnost databáze a možnost testovací subdomény.
-2. Jaké části chce klientka upravovat: stránky, služby, realizace, reference, kontakty a SEO.
-3. E-mail, na který se mají doručovat poptávky, a bezpečně dodané údaje poskytovatele e-mailů.
-4. Potvrzení finálních textů, fotografií, oprávnění k jejich použití a údajů pro informace o soukromí.
-5. Seznam URL současného webu, aby se zachovaly nebo přesměrovaly při přechodu.
+1. Připravit oddělené testovací prostředí na potvrzeném hostingu a obnovitelnou zálohu.
+2. Nastavit HTTPS, náhodné přihlašovací heslo správce a tajné SMTP proměnné mimo repozitář.
+3. Ověřit přihlášení, role, publikaci, média, formulář, zálohu, mobilní zobrazení a SEO.
+4. Zkontrolovat finální obsah, zásady soukromí, sitemapu a `SITE_URL`.
+5. Získat schválení zákazníka a teprve poté plánovat nasazení a případné přesměrování URL.
 
-## Bezpečný postup nasazení
-
-- Nemazat ani nepřepisovat současný web na produkční doméně.
-- Před instalací vytvořit obnovitelnou zálohu souborů i databáze.
-- Připravit WordPress na subdoméně nebo odděleném testovacím adresáři.
-- Převést design a obsah, nastavit administrátorské účty a přístup podle rolí.
-- Nastavit formulář, e-mailovou službu, HTTPS, aktualizace a zálohování.
-- Ověřit všech pět stránek, mobilní zobrazení, odkazy, formulář, galerii, administraci a SEO.
-- Před přepnutím domény schválit náhled s klientem, připravit přesměrování starých adres a plán obnovy.
-- Indexaci povolit až po schválení obsahu a produkční domény.
+Žádný z těchto kroků nemění main, DNS ani zákazníkův produkční web.

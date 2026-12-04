@@ -2,21 +2,27 @@ import {after, before, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
+import {mkdtemp, rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createServer as createNetServer} from 'node:net';
+import {readFile} from 'node:fs/promises';
 
-let server;
-const base = 'http://127.0.0.1:38447';
+let server, testDir, stderrText='';
+let base;
 before(async () => {
-  server = spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'38447',HOST:'127.0.0.1',INDEX_SITE:'0',RESEND_API_KEY:''},stdio:['ignore','ignore','pipe']});
-  let stderr = '';
-  server.stderr.on('data', chunk => { stderr += chunk; });
+  testDir=await mkdtemp(join(process.cwd(),'.test-data-'));
+  const probe=createNetServer();await new Promise(resolve=>probe.listen(0,'127.0.0.1',resolve));const port=probe.address().port;await new Promise(resolve=>probe.close(resolve));base='http://127.0.0.1:'+port;
+  server = spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),HOST:'127.0.0.1',INDEX_SITE:'0',SMTP_MODE:'test',ADMIN_USERNAME:'admin-test',ADMIN_PASSWORD:'test-only-password-123',CONTENT_FILE:join(testDir,'content.json'),ADMIN_USERS_FILE:join(testDir,'admin-users.json'),UPLOAD_DIR:join(testDir,'uploads')},stdio:['ignore','ignore','pipe']});
+  server.stderr.on('data', chunk => { stderrText += chunk; });
   for (let attempt = 0; attempt < 30; attempt++) {
-    if (server.exitCode !== null) throw new Error(stderr);
+    if (server.exitCode !== null) throw new Error(stderrText);
     try { if ((await fetch(base)).ok) return; } catch {}
     await delay(50);
   }
-  throw new Error('Zkušební server se nepodařilo spustit.');
+  throw new Error('Zkušební server se nepodařilo spustit. '+stderrText);
 });
-after(() => server?.kill());
+after(async () => { server?.kill();await rm(testDir,{recursive:true,force:true}); });
 test('Pět českých stránek má vlastní titulek, jediný H1 a funkční interní odkazy',async () => {
   const titles = new Set();
   for (const route of ['/','/sluzby','/realizace','/o-nas','/kontakt']) {
@@ -44,6 +50,11 @@ test('Česká 404 a nastavení indexace pro náhled',async () => {
   assert.match(await (await fetch(base+'/robots.txt')).text(),/Disallow: \//);
   assert.equal((await (await fetch(base+'/sitemap.xml')).text()).match(/<loc>/g).length,5);
 });
+test('Textové odpovědi podporují gzip; mobilní breakpointy a menu jsou připravené',async()=>{
+  const compressed=await fetch(base+'/',{headers:{'Accept-Encoding':'gzip'}});assert.equal(compressed.headers.get('content-encoding'),'gzip');assert.match(await compressed.text(),/Nábytek na míru/);
+  const css=await readFile(new URL('./public/styl.css',import.meta.url),'utf8');const js=await readFile(new URL('./public/web.js',import.meta.url),'utf8');
+  assert.match(css,/@media\(max-width:900px\)/);assert.match(css,/@media\(max-width:620px\)/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(js,/aria-expanded/);
+});
 test('Formulář ověřuje pole, zaznamená spam a bez konfigurace nepotvrdí odeslání',async () => {
   const data = {name:'Testovací návštěvník',email:'test@example.com',phone:'777 123 456',service:'kuchyne',message:'Zkušební text poptávky.'};
   const submit = patch => fetch(base+'/api/poptavka',{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams({...data,...patch})});
@@ -52,7 +63,63 @@ test('Formulář ověřuje pole, zaznamená spam a bez konfigurace nepotvrdí od
   assert.equal((await submit({phone:"neplatný telefon"})).status,422);
   const inactive = await submit({phone:""});
   assert.equal(inactive.status,503);
-  assert.match((await inactive.json()).message,/zatím není aktivní/);
+  assert.match((await inactive.json()).message,/Testovací režim/);
   for (let attempt = 0; attempt < 4; attempt++) assert.equal((await submit({})).status,503);
   assert.equal((await submit({})).status,429);
+});
+
+let cookie='', csrf='';
+async function adminPage(path='/admin') {const res=await fetch(base+path,{headers:{Cookie:cookie},redirect:'manual'});const html=await res.text();csrf=html.match(/name="csrf" value="([^"]+)"/)?.[1]||csrf;return {res,html};}
+async function login(username='admin-test',password='test-only-password-123') {cookie='';const {res:getRes,html}=await adminPage();const token=html.match(/name="preauth" value="([^"]+)"/)?.[1];const tokenCsrf=html.match(/name="csrf" value="([^"]+)"/)?.[1];const res=await fetch(base+'/admin/login',{method:'POST',redirect:'manual',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username,password,csrf:tokenCsrf,preauth:token})});if(res.headers.get('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0];if(res.status!==303)throw new Error('Admin login returned '+res.status+': '+await res.text()+'; GET '+getRes.status+'; stderr '+stderrText);return res;}
+test('Admin login, CSRF, save draft, preview, publish and public integration',async()=>{
+  const unauth=await fetch(base+'/admin/services',{redirect:'manual'});assert.equal(unauth.status,303);
+  cookie='';const loginPage=await adminPage();const preauth=loginPage.html.match(/name="preauth" value="([^"]+)"/)?.[1];const loginCsrf=loginPage.html.match(/name="csrf" value="([^"]+)"/)?.[1];
+  let bad=await fetch(base+'/admin/login',{method:'POST',redirect:'manual',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'admin-test',password:'wrong-password',csrf:loginCsrf,preauth})});assert.equal(bad.status,401);assert.equal(bad.headers.get('set-cookie'),null);
+  bad=await fetch(base+'/admin/login',{method:'POST',redirect:'manual',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'admin-test',password:'test-only-password-123'})});assert.equal(bad.status,403);
+  assert.equal((await login()).status,303);
+  assert.equal((await adminPage()).res.status,200);
+  const dashboard=await adminPage();const token=dashboard.html.match(/action="\/admin\/publish"><input type="hidden" name="csrf" value="([^"]+)"/)?.[1];assert.ok(token);
+  let res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'references',id:'reference-zakaznik',name:'Spokojený zákazník',person:'Jan N.',description:'Výborně odvedená práce'})});assert.equal(res.status,303);
+  res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'contacts',id:'kancelar',place:'Kancelář',person:'Irena Kutějová',role:'Návrhy',address:'Nová adresa 12, Zlín',phone:'+420 777 111 222',email:'kancelar@example.cz'})});assert.equal(res.status,303);
+  res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'seo',siteName:'JK Stolárna test',canonicalOrigin:'https://preview.example'})});assert.equal(res.status,303);
+  res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'pages',id:'/o-nas',label:'O firmě test',title:'O nás – test',intro:'Úvodní text z redakce',seoTitle:'O nás test | JK',description:'Popis upravený administrací',body:'Text návrhu'})});
+  assert.equal(res.status,200);assert.match(await res.text(),/Návrh uložen/);
+  assert.doesNotMatch(await (await fetch(base+'/o-nas')).text(),/Text návrhu/);
+  const preview=await fetch(base+'/admin/preview/?page=%2Fo-nas',{headers:{Cookie:cookie}});assert.equal(preview.status,200);assert.match(preview.headers.get('x-robots-tag'),/noindex/);assert.match(await preview.text(),/Text návrhu/);
+  const previewContact=await (await fetch(base+'/admin/preview/?page=%2Fkontakt',{headers:{Cookie:cookie}})).text();assert.match(previewContact,/kancelar@example.cz/);
+  const panel=await adminPage();const publishCsrf=panel.html.match(/action="\/admin\/publish"><input type="hidden" name="csrf" value="([^"]+)"/)?.[1];
+  res=await fetch(base+'/admin/publish',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf:publishCsrf})});assert.equal(res.status,303);
+  const publicPage=await (await fetch(base+'/o-nas')).text();assert.match(publicPage,/Text návrhu/);assert.match(publicPage,/Úvodní text z redakce/);assert.match(publicPage,/<h1>O nás – test<\/h1>/);assert.match(publicPage,/O firmě test/);assert.match(publicPage,/preview.example\/o-nas/);
+  assert.match(await (await fetch(base+'/')).text(),/Výborně odvedená práce/);
+  const contactsPage=await (await fetch(base+'/kontakt')).text();assert.match(contactsPage,/Nová adresa 12, Zlín/);assert.match(contactsPage,/\+420 777 111 222/);
+  res=await fetch(base+'/admin/publish',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf:publishCsrf})});assert.equal(res.status,400);
+});
+test('Nahrání média zůstává návrhem, publikuje se, záloha obnoví obsah a odmítne CSRF',async()=>{
+  const loginRes=await login();assert.equal(loginRes.status,303);let panel=await adminPage('/admin/media');assert.equal(panel.res.status,200);
+  let res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'services',id:'testovaci-skrin',name:'Testovací skříň',displayName:'Skříň na míru',description:'Nová služba'})});assert.equal(res.status,303);
+  panel=await adminPage('/admin/media');const form=new FormData();form.set('csrf',csrf);const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXx8AAAAASUVORK5CYII=','base64');form.set('photo',new Blob([png],{type:'image/png'}),'test.png');
+  const invalid=new FormData();invalid.set('csrf',csrf);invalid.set('photo',new Blob(['not an image'],{type:'text/plain'}),'invalid.txt');assert.equal((await fetch(base+'/admin/upload',{method:'POST',headers:{Cookie:cookie},body:invalid})).status,422);
+  res=await fetch(base+'/admin/upload',{method:'POST',redirect:'manual',headers:{Cookie:cookie},body:form});assert.equal(res.status,303);
+  panel=await adminPage('/admin/media');const draftUrl=panel.html.match(/src="(\/admin\/media-file\/[a-f0-9]{40}\.png)"/)?.[1];assert.ok(draftUrl);assert.equal((await fetch(base+draftUrl,{headers:{Cookie:cookie}})).status,200);
+  res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'services',id:'testovaci-skrin',name:'Testovací skříň',displayName:'Skříň na míru',description:'Nová služba',photos:draftUrl.replace('/admin/media-file/','/uploads/')})});assert.equal(res.status,303);
+  const preview=await fetch(base+'/admin/preview/?page=%2Fsluzby',{headers:{Cookie:cookie}});assert.match(await preview.text(),/admin\/media-file/);
+  res=await fetch(base+'/admin/publish',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf})});assert.equal(res.status,303);assert.equal((await fetch(base+draftUrl.replace('/admin/media-file/','/uploads/'))).status,200);
+  assert.match(await (await fetch(base+'/sluzby')).text(),/Skříň na míru/);
+  const backup=await fetch(base+'/admin/backup/download',{headers:{Cookie:cookie}});assert.equal(backup.status,200);const backupText=await backup.text();assert.match(backupText,/jk-stolarna-backup-v1/);assert.match(backupText,/testovaci-skrin/);
+  const noCsrf=await fetch(base+'/admin/save',{method:'POST',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'pages'})});assert.equal(noCsrf.status,403);
+  const formRestore=new FormData();formRestore.set('csrf',csrf);formRestore.set('confirm','ano');formRestore.set('backup',new Blob([backupText],{type:'application/json'}),'backup.json');
+  res=await fetch(base+'/admin/backup/restore',{method:'POST',redirect:'manual',headers:{Cookie:cookie},body:formRestore});assert.equal(res.status,303);
+  assert.equal((await fetch(base+draftUrl)).status,200);
+  assert.match(await (await fetch(base+'/admin',{headers:{Cookie:cookie}})).text(),/Přehled administrace|Přehled/);
+});
+test('Správce nastaví role; editor může ukládat návrhy, ale nepublikuje ani nespravuje účty',async()=>{
+  assert.equal((await login()).status,303);let panel=await adminPage('/admin/users');assert.equal(panel.res.status,200);
+  let res=await fetch(base+'/admin/users/add',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,username:'editor-test',password:'test-editor-password-123',role:'editor'})});assert.equal(res.status,303);
+  await login('editor-test','test-editor-password-123');panel=await adminPage();assert.match(panel.html,/role: editor/);assert.doesNotMatch(panel.html,/Uživatelé a oprávnění/);
+  res=await fetch(base+'/admin/users',{headers:{Cookie:cookie},redirect:'manual'});assert.equal(res.status,403);
+  res=await fetch(base+'/admin/publish',{method:'POST',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf})});assert.equal(res.status,403);
+  res=await fetch(base+'/admin/save',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'pages',id:'/kontakt',title:'Kontakt',intro:'Úprava editora',seoTitle:'Kontakt | JK',description:'Popis stránky kontaktu',body:'Text upravený editorem'})});assert.equal(res.status,200);
+  await login();panel=await adminPage('/admin/users');
+  res=await fetch(base+'/admin/users/role',{method:'POST',redirect:'manual',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,username:'editor-test',role:'reader'})});assert.equal(res.status,303);
+  await login('editor-test','test-editor-password-123');res=await fetch(base+'/admin/save',{method:'POST',headers:{Cookie:cookie,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({csrf,kind:'pages',id:'/kontakt'})});assert.equal(res.status,403);
 });
